@@ -98,5 +98,23 @@ php artisan native:run android
 ```
 
 > The Android platform, build-tools, platform-tools, and NDK downloads are
-> currently deferred. Everything needed for the Laravel + Inertia web
-> application is installed and passing.
+> currently deferred. The web frontend, typecheck, Vitest suite and production
+> build all pass.
+
+## Backend gaps
+
+The feature suite describes the flows in the PRD and user flows. It currently
+fails on these backend behaviours:
+
+- Sign up does not sign the new user in, and a duplicate email raises a database
+  error instead of a validation error.
+- Logout and the forgot/reset password routes do not exist.
+- Inertia does not share `auth.user`.
+- Home does not pass `entries` or `groups`.
+- Entry `show` and `destroy` do not check ownership, `completed` accepts negative
+  values, and entry create/update ignore group assignments.
+- Group create requires `entries`, group `show` and `destroy` do not check
+  ownership, and another user's entries can be attached to a group.
+
+See `php artisan test` for the exact failing cases.
+
