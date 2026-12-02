@@ -16,6 +16,9 @@ jobs:
     php:
         name: PHP tests and style
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: apps/web
         steps:
             - uses: actions/checkout@v4
 
@@ -54,9 +57,11 @@ jobs:
                   coverage: none
 
             - name: Install Composer dependencies
+              working-directory: apps/web
               run: composer install --prefer-dist --no-interaction --no-progress
 
             - name: Prepare environment
+              working-directory: apps/web
               run: |
                   cp .env.example .env
                   php artisan key:generate
@@ -76,6 +81,7 @@ jobs:
               run: pnpm install --frozen-lockfile
 
             - name: Generate Wayfinder routes
+              working-directory: apps/web
               run: php artisan wayfinder:generate
 
             - name: Typecheck

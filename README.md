@@ -23,23 +23,40 @@ A quiet, offline-first progress tracker for entries and entry groups.
 - Android SDK for native builds: platform 36, build-tools 36, platform-tools,
   NDK 30.0.16248370, CMake 3.22.1 (see **Android build** below)
 
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `apps/web` | Laravel web application served online |
+| `apps/mobile` | NativePHP mobile host (planned) |
+| `apps/desktop` | NativePHP desktop host (planned) |
+| `packages/*` | Shared PHP and TypeScript packages (planned) |
+
 ## Setup
 
 ```sh
+cd apps/web
 composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate
+cd ../..
 pnpm install
 pnpm build
 ```
 
-The SQLite database is created at `database/database.sqlite`.
+The SQLite database is created at `apps/web/database/database.sqlite`.
 
 ## Development
 
 ```sh
+cd apps/web
 php artisan serve
+```
+
+In another terminal, from the repository root:
+
+```sh
 pnpm dev
 ```
 
@@ -72,7 +89,10 @@ php artisan native:jump
 ## Tests
 
 ```sh
+cd apps/web
 php artisan test      # Pest
+
+# From the repository root
 pnpm test             # Vitest
 pnpm typecheck        # TypeScript
 ```
