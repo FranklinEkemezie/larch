@@ -5,11 +5,12 @@ namespace App\Http\Requests;
 use App\Models\Group;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateGroupRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorised to make this request.
+     * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
@@ -27,11 +28,13 @@ class UpdateGroupRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
-
-            'name'      => ['nullable', 'string'],
-            'entries'   => ['nullable', 'array'],
-            'entries.*' => ['string', 'exists:entries,uuid'],
+            'name' => ['required', 'string', 'max:255'],
+            'entries' => ['nullable', 'array'],
+            'entries.*' => [
+                'string',
+                'distinct',
+                Rule::exists('entries', 'uuid')->where('user_id', $this->user()->id),
+            ],
         ];
     }
 }

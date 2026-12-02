@@ -3,7 +3,7 @@ import { Link, useForm } from '@inertiajs/react';
 import { FormField } from '@/components/common/form-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { pendingRoutes, routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 
 export function ForgotPasswordForm() {
     const form = useForm({ email: '' });
@@ -11,7 +11,7 @@ export function ForgotPasswordForm() {
     const submit = (event: FormEvent) => {
         event.preventDefault();
 
-        form.post(pendingRoutes.forgotPassword);
+        form.post(routes.auth.forgotPasswordStore);
     };
 
     if (form.wasSuccessful) {

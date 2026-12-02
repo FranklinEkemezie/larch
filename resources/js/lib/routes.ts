@@ -1,5 +1,7 @@
 import * as entryActions from '@/actions/App/Http/Controllers/EntryController';
 import * as groupActions from '@/actions/App/Http/Controllers/GroupController';
+import * as newPasswordActions from '@/actions/App/Http/Controllers/NewPasswordController';
+import * as passwordResetLinkActions from '@/actions/App/Http/Controllers/PasswordResetLinkController';
 import * as sessionActions from '@/actions/App/Http/Controllers/AuthenticatedSessionController';
 import * as userActions from '@/actions/App/Http/Controllers/UserController';
 import { home } from '@/routes';
@@ -32,17 +34,12 @@ export const routes = {
     auth: {
         login: sessionActions.create.url(),
         loginStore: sessionActions.store.url(),
+        logout: sessionActions.destroy.url(),
         signup: userActions.create.url(),
         signupStore: userActions.store.url(),
+        forgotPassword: passwordResetLinkActions.create.url(),
+        forgotPasswordStore: passwordResetLinkActions.store.url(),
+        resetPassword: (token: string) => newPasswordActions.create.url(token),
+        resetPasswordStore: newPasswordActions.store.url(),
     },
-} as const;
-
-/**
- * Password recovery is not implemented on the backend yet. Keeping the paths
- * here documents the routes the frontend needs.
- */
-export const pendingRoutes = {
-    logout: '/logout',
-    forgotPassword: '/forgot-password',
-    resetPassword: '/reset-password',
 } as const;

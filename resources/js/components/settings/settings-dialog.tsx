@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { pendingRoutes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 import { useTheme } from '@/theme/theme-provider';
 import type { SharedPageProps, ThemeMode } from '@/types';
 import { cn } from 'cn';
@@ -105,7 +105,7 @@ export function SettingsDialog({
                                 type="button"
                                 variant="outline"
                                 className="w-full justify-start"
-                                onClick={() => router.post(pendingRoutes.logout)}
+                                onClick={() => router.post(routes.auth.logout)}
                             >
                                 <LogOut />
                                 Sign out

@@ -6,23 +6,19 @@ use App\Http\Requests\CreateGroupRequest;
 use App\Http\Requests\UpdateGroupRequest;
 use App\Http\Resources\EntryResource;
 use App\Http\Resources\GroupResource;
-use App\Models\Entry;
 use App\Models\Group;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use RuntimeException;
-use Throwable;
+use Inertia\Response;
 
 class GroupController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * List the signed in user's groups.
      */
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
-        //
-
         $groups = $request->user()->groups()
             ->with('entries')
             ->latest()
@@ -34,121 +30,113 @@ class GroupController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new group.
      */
-    public function create(Request $request)
+    public function create(Request $request): Response
     {
-        //
-
-        $entries = $request->user()->entries()->latest('updated_at')->get();
-
         return inertia('group/create', [
-            'entries' => EntryResource::collection($entries),
+            'entries' => EntryResource::collection(
+                $request->user()->entries()->latest('updated_at')->get(),
+            ),
         ]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a new group for the signed in user.
      */
-    public function store(CreateGroupRequest $request)
+    public function store(CreateGroupRequest $request): RedirectResponse
     {
-        //
+        $group = DB::transaction(function () use ($request) {
+            $group = $request->user()->groups()->create(
+                $request->safe()->only('name'),
+            );
 
-        try {
-            /** @var Group $group */
-            $group = DB::transaction(function () use ($request) {
+            $group->entries()->attach(
+                $this->entryIds($request),
+            );
 
-                /** @var Group $group */
-                $group = $request->user()->groups()->create($request->only('name'));
-
-                $entryUuids = $request->array('entries');
-                $entries = Entry::query()->whereIn('uuid', $entryUuids)->get();
-
-                $group->entries()->attach($entries);
-
-                return $group;
-            });
-
-            return redirect()->route('groups.show', $group);
-        } catch (Throwable $e) {
-            Log::error($e);
-
-            return back()
-                ->with(['error' => 'Failed to create group.'])
-                ->withInput();
-        }
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Group $group)
-    {
-        //
-
-        $group->load('entries');
-
-        return inertia('group/show', [
-            'group' => $group->toResource()
-        ]);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Request $request, Group $group)
-    {
-        //
-
-        $entries = $request->user()->entries()->latest('updated_at')->get();
-
-        return inertia('group/edit', [
-            'group'     => $group->toResource(),
-            'entries'   => EntryResource::collection($entries),
-        ]);
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateGroupRequest $request, Group $group)
-    {
-        //
-
-        try {
-            DB::transaction(function () use ($request, $group) {
-
-                if (! $group->update($request->only('name'))) {
-                    throw new RuntimeException('Failed to update group.');
-                }
-
-                $entryUuids = $request->array('entries');
-                $entries = Entry::query()->whereIn('uuid', $entryUuids)->get();
-
-                $group->entries()->sync($entries);
-
-            });
-        } catch (Throwable $e) {
-
-            Log::error($e);
-
-            return back()
-                ->withInput()
-                ->withErrors(['name' => 'Failed to update group.']);
-        }
+            return $group;
+        });
 
         return redirect()->route('groups.show', $group);
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Show a group with its entries.
      */
-    public function destroy(Group $group)
+    public function show(Request $request, Group $group): Response
     {
-        //
+        abort_unless($request->user()->is($group->user), 404);
+
+        $group->load('entries');
+
+        return inertia('group/show', [
+            'group' => $group->toResource(),
+        ]);
+    }
+
+    /**
+     * Show the form for editing a group.
+     */
+    public function edit(Request $request, Group $group): Response
+    {
+        abort_unless($request->user()->is($group->user), 404);
+
+        return inertia('group/edit', [
+            'group' => $group->toResource(),
+            'entries' => EntryResource::collection(
+                $request->user()->entries()->latest('updated_at')->get(),
+            ),
+        ]);
+    }
+
+    /**
+     * Update a group and its entries.
+     */
+    public function update(UpdateGroupRequest $request, Group $group): RedirectResponse
+    {
+        $this->authorize('update', $group);
+
+        DB::transaction(function () use ($request, $group) {
+            $group->update($request->safe()->only('name'));
+
+            $group->entries()->sync(
+                $this->entryIds($request),
+            );
+        });
+
+        return redirect()->route('groups.show', $group);
+    }
+
+    /**
+     * Delete a group. Its entries are kept.
+     */
+    public function destroy(Group $group): RedirectResponse
+    {
+        $this->authorize('delete', $group);
 
         $group->delete();
 
         return redirect()->route('groups.index');
+    }
+
+    /**
+     * Resolve the validated entry UUIDs to the signed in user's entry IDs.
+     *
+     * @return array<int, int>
+     */
+    private function entryIds(UpdateGroupRequest|CreateGroupRequest $request): array
+    {
+        $uuids = $request->validated('entries', []);
+
+        if ($uuids === []) {
+            return [];
+        }
+
+        return $request->user()
+            ->entries()
+            ->whereIn('uuid', $uuids)
+            ->pluck('id')
+            ->all();
     }
 }

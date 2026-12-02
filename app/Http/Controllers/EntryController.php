@@ -7,18 +7,18 @@ use App\Http\Requests\UpdateEntryRequest;
 use App\Http\Resources\EntryResource;
 use App\Http\Resources\GroupResource;
 use App\Models\Entry;
-use App\Models\Group;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Inertia\Response;
 
 class EntryController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * List the signed in user's entries.
      */
-    public function index(Request $request)
+    public function index(Request $request): Response
     {
-        //
-
         $entries = $request->user()->entries()->latest()->get();
 
         return inertia('entry/index', [
@@ -27,82 +27,84 @@ class EntryController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new entry.
      */
-    public function create()
+    public function create(Request $request): Response
     {
-        //
-
-        return inertia('entry/create');
+        return inertia('entry/create', [
+            'groups' => GroupResource::collection(
+                $request->user()->groups()->latest()->get(),
+            ),
+        ]);
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a new entry for the signed in user.
      */
-    public function store(StoreEntryRequest $request)
+    public function store(StoreEntryRequest $request): RedirectResponse
     {
-        //
+        DB::transaction(function () use ($request) {
+            $entry = $request->user()->entries()->create(
+                $request->safe()->only(['title', 'unit', 'completed', 'total']),
+            );
 
-        $request->user()->entries()->create([
-            'title'     => $request->input('title'),
-            'unit'      => $request->input('unit'),
-            'completed' => $request->float('completed'),
-            'total'     => $request->float('total'),
-        ]);
+            $groupUuids = $request->validated('groups', []);
+
+            if ($groupUuids !== []) {
+                $entry->groups()->attach(
+                    $request->user()->groups()->whereIn('uuid', $groupUuids)->pluck('id'),
+                );
+            }
+        });
 
         return redirect()->route('entries.index');
     }
 
     /**
-     * Display the specified resource.
+     * Show an entry with the groups it belongs to.
      */
-    public function show(Entry $entry)
+    public function show(Request $request, Entry $entry): Response
     {
-        //
+        abort_unless($request->user()->is($entry->user), 404);
 
         $entry->load('groups');
 
         return inertia('entry/show', [
-            'entry'     => $entry->toResource(),
-            'groups'    => GroupResource::collection($entry->groups)
+            'entry' => $entry->toResource(),
+            'groups' => GroupResource::collection($entry->groups),
         ]);
-
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing an entry.
      */
-    public function edit(Entry $entry)
+    public function edit(Request $request, Entry $entry): Response
     {
-        //
+        abort_unless($request->user()->is($entry->user), 404);
 
         return inertia('entry/edit', [
-            'entry' => $entry->toResource()
+            'entry' => $entry->toResource(),
         ]);
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update an entry.
      */
-    public function update(UpdateEntryRequest $request, Entry $entry)
+    public function update(UpdateEntryRequest $request, Entry $entry): RedirectResponse
     {
-        //
+        $this->authorize('update', $entry);
 
-        if (! $entry->update($request->validated())) {
-            return back()
-                ->withInput()
-                ->withErrors(['error' => 'Failed to update entry.']);
-        }
+        $entry->update($request->validated());
 
         return redirect()->route('entries.index');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Delete an entry.
      */
-    public function destroy(Entry $entry)
+    public function destroy(Entry $entry): RedirectResponse
     {
-        //
+        $this->authorize('delete', $entry);
 
         $entry->delete();
 

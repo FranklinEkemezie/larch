@@ -13,7 +13,6 @@ class UpdateEntryRequest extends FormRequest
      */
     public function authorize(): bool
     {
-
         /** @var Entry $entry */
         $entry = $this->route('entry');
 
@@ -27,20 +26,29 @@ class UpdateEntryRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
+        /** @var Entry $entry */
+        $entry = $this->route('entry');
 
-            'title'     => ['nullable', 'string'],
-            'unit'      => ['nullable', 'string'],
-            'completed' => ['nullable', 'numeric', 'lte:total'],
-            'total'     => ['nullable', 'numeric'],
+        $total = $this->input('total', $entry->total);
+
+        return [
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'unit' => ['sometimes', 'required', 'string', 'max:255'],
+            'completed' => ['sometimes', 'required', 'numeric', 'gte:0', 'lte:'.$total],
+            'total' => ['sometimes', 'required', 'numeric', 'gt:0'],
         ];
     }
 
+    /**
+     * Get custom validation messages.
+     *
+     * @return array<string, string>
+     */
     public function messages(): array
     {
         return [
-            'completed.lte' => 'Completed must be less than or equal to total',
+            'completed.gte' => 'Completed must be zero or more.',
+            'completed.lte' => 'Completed must be less than or equal to total.',
         ];
     }
 }

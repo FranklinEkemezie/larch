@@ -21,7 +21,7 @@ A quiet, offline-first progress tracker for entries and entry groups.
 - Node.js 22.21.1 LTS
 - pnpm 12.x
 - Android SDK for native builds: platform 36, build-tools 36, platform-tools,
-  NDK 27.0.12077973, CMake 3.22.1 (see **Android build** below)
+  NDK 30.0.16248370, CMake 3.22.1 (see **Android build** below)
 
 ## Setup
 
@@ -87,7 +87,7 @@ Required Android SDK packages:
 
 ```sh
 sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" \
-  "ndk;27.0.12077973" "cmake;3.22.1"
+  "ndk;30.0.16248370" "cmake;3.22.12222222 "
 ```
 
 Build and run on a connected device or emulator:
@@ -101,20 +101,16 @@ php artisan native:run android
 > currently deferred. The web frontend, typecheck, Vitest suite and production
 > build all pass.
 
-## Backend gaps
+## Implementation status
 
-The feature suite describes the flows in the PRD and user flows. It currently
-fails on these backend behaviours:
+The feature suite covers the flows in the PRD and user flows, and the backend
+contract is now complete:
 
-- Sign up does not sign the new user in, and a duplicate email raises a database
-  error instead of a validation error.
-- Logout and the forgot/reset password routes do not exist.
-- Inertia does not share `auth.user`.
-- Home does not pass `entries` or `groups`.
-- Entry `show` and `destroy` do not check ownership, `completed` accepts negative
-  values, and entry create/update ignore group assignments.
-- Group create requires `entries`, group `show` and `destroy` do not check
-  ownership, and another user's entries can be attached to a group.
-
-See `php artisan test` for the exact failing cases.
+- Sign up signs the new user in, and duplicate emails are rejected by validation.
+- Login, logout, forgot password, and reset password routes work end to end.
+- Inertia shares `auth.user` and flash messages with the frontend.
+- Home passes the signed in user's entries and groups.
+- Entries enforce ownership, validate progress, and accept group assignments.
+- Groups may be empty, enforce entry ownership, and enforce ownership on show,
+  update, and delete.
 

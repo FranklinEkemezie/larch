@@ -3,7 +3,7 @@ import { useForm } from '@inertiajs/react';
 import { FormField } from '@/components/common/form-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { pendingRoutes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 
 interface Values {
     token: string;
@@ -29,7 +29,7 @@ export function ResetPasswordForm({
     const submit = (event: FormEvent) => {
         event.preventDefault();
 
-        form.post(pendingRoutes.resetPassword, {
+        form.post(routes.auth.resetPasswordStore, {
             onFinish: () => form.reset('password', 'password_confirmation'),
         });
     };

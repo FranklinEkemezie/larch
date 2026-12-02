@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreEntryRequest extends FormRequest
 {
@@ -23,19 +24,29 @@ class StoreEntryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
-
-            'title'     => ['required', 'string'],
-            'unit'      => ['required', 'string'],
-            'completed' => ['nullable', 'numeric', 'lte:total'],
-            'total'     => ['required', 'numeric', 'gt:0'],
+            'title' => ['required', 'string', 'max:255'],
+            'unit' => ['required', 'string', 'max:255'],
+            'completed' => ['nullable', 'numeric', 'gte:0', 'lte:total'],
+            'total' => ['required', 'numeric', 'gt:0'],
+            'groups' => ['nullable', 'array'],
+            'groups.*' => [
+                'string',
+                'distinct',
+                Rule::exists('groups', 'uuid')->where('user_id', $this->user()->id),
+            ],
         ];
     }
 
+    /**
+     * Get custom validation messages.
+     *
+     * @return array<string, string>
+     */
     public function messages(): array
     {
         return [
-            'completed.lte' => 'Completed must be less than or equal to total',
+            'completed.gte' => 'Completed must be zero or more.',
+            'completed.lte' => 'Completed must be less than or equal to total.',
         ];
     }
 }

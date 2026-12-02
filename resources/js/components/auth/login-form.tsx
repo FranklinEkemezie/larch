@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { pendingRoutes, routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 
 interface Values {
     email: string;
@@ -90,7 +90,7 @@ export function LoginForm() {
                 </label>
 
                 <Link
-                    href={pendingRoutes.forgotPassword}
+                    href={routes.auth.forgotPassword}
                     className="text-primary text-sm font-medium underline-offset-4 hover:underline"
                 >
                     Forgot password?

@@ -2,47 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Response;
 
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Show the sign in form.
      */
-    public function index()
+    public function create(): Response
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-
         return inertia('auth/login');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Sign the user in.
      */
-    public function store(Request $request)
+    public function store(LoginRequest $request): RedirectResponse
     {
-        //
+        $credentials = $request->only('email', 'password');
 
-        $request->validate([
-            'email'     => ['required', 'email'],
-            'password'  => ['required', 'min:8'],
-            'remember_me' => ['nullable', 'boolean']
-        ]);
-
-        $credentials    = $request->only('email', 'password');
-        $rememberMe     = $request->boolean('remember_me');
-
-        if (! Auth::attempt($credentials, $rememberMe)) {
-
+        if (! Auth::attempt($credentials, $request->boolean('remember_me'))) {
             return back()
                 ->onlyInput('email')
                 ->withErrors(['email' => __('auth.failed')]);
@@ -54,34 +37,15 @@ class AuthenticatedSessionController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Sign the user out.
      */
-    public function show(string $id)
+    public function destroy(Request $request): RedirectResponse
     {
-        //
-    }
+        Auth::guard('web')->logout();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('home');
     }
 }
