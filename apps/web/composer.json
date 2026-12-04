@@ -11,6 +11,13 @@
             "options": {
                 "symlink": true
             }
+        },
+        {
+            "type": "path",
+            "url": "../../packages/http",
+            "options": {
+                "symlink": true
+            }
         }
     ],
     "require": {
@@ -18,7 +25,8 @@
         "inertiajs/inertia-laravel": "^3.7",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
-        "larch/core": "@dev",
+        "larch/core": "^0.1",
+        "larch/http": "^0.1",
         "nativephp/mobile": "^4.7"
     },
     "require-dev": {

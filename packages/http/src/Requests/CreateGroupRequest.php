@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Requests;
+namespace Larch\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class RegisterUserRequest extends FormRequest
+class CreateGroupRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,8 +25,12 @@ class RegisterUserRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'entries' => ['nullable', 'array'],
+            'entries.*' => [
+                'string',
+                'distinct',
+                Rule::exists('entries', 'uuid')->where('user_id', $this->user()->id),
+            ],
         ];
     }
 }

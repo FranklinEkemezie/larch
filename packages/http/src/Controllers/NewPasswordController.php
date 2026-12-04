@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Larch\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;

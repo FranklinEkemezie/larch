@@ -1,23 +1,18 @@
 <?php
 
-namespace App\Http\Requests;
+namespace Larch\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use Larch\Core\Models\Group;
 
-class UpdateGroupRequest extends FormRequest
+class RegisterUserRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        /** @var Group $group */
-        $group = $this->route('group');
-
-        return $this->user()->is($group->user);
+        return true;
     }
 
     /**
@@ -29,12 +24,8 @@ class UpdateGroupRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'entries' => ['nullable', 'array'],
-            'entries.*' => [
-                'string',
-                'distinct',
-                Rule::exists('entries', 'uuid')->where('user_id', $this->user()->id),
-            ],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ];
     }
 }

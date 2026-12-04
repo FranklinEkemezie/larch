@@ -1,19 +1,22 @@
 <?php
 
-namespace App\Http\Requests;
+namespace Larch\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
+use Larch\Core\Models\Entry;
 
-class StoreEntryRequest extends FormRequest
+class UpdateEntryRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        /** @var Entry $entry */
+        $entry = $this->route('entry');
+
+        return $this->user()->is($entry->user);
     }
 
     /**
@@ -23,17 +26,16 @@ class StoreEntryRequest extends FormRequest
      */
     public function rules(): array
     {
+        /** @var Entry $entry */
+        $entry = $this->route('entry');
+
+        $total = $this->input('total', $entry->total);
+
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'unit' => ['required', 'string', 'max:255'],
-            'completed' => ['nullable', 'numeric', 'gte:0', 'lte:total'],
-            'total' => ['required', 'numeric', 'gt:0'],
-            'groups' => ['nullable', 'array'],
-            'groups.*' => [
-                'string',
-                'distinct',
-                Rule::exists('groups', 'uuid')->where('user_id', $this->user()->id),
-            ],
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'unit' => ['sometimes', 'required', 'string', 'max:255'],
+            'completed' => ['sometimes', 'required', 'numeric', 'gte:0', 'lte:'.$total],
+            'total' => ['sometimes', 'required', 'numeric', 'gt:0'],
         ];
     }
 

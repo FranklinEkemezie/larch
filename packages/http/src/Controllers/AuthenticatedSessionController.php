@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Larch\Http\Controllers;
 
-use App\Http\Requests\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Response;
+use Larch\Http\Requests\LoginRequest;
 
 class AuthenticatedSessionController extends Controller
 {

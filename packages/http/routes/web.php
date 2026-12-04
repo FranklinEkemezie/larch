@@ -1,13 +1,13 @@
 <?php
 
-use App\Http\Controllers\AuthenticatedSessionController;
-use App\Http\Controllers\EntryController;
-use App\Http\Controllers\GroupController;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\NewPasswordController;
-use App\Http\Controllers\PasswordResetLinkController;
-use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
+use Larch\Http\Controllers\AuthenticatedSessionController;
+use Larch\Http\Controllers\EntryController;
+use Larch\Http\Controllers\GroupController;
+use Larch\Http\Controllers\HomeController;
+use Larch\Http\Controllers\NewPasswordController;
+use Larch\Http\Controllers\PasswordResetLinkController;
+use Larch\Http\Controllers\UserController;
 
 Route::get('/', HomeController::class)->name('home');
 

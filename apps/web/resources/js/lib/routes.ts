@@ -1,9 +1,9 @@
-import * as entryActions from '@/actions/App/Http/Controllers/EntryController';
-import * as groupActions from '@/actions/App/Http/Controllers/GroupController';
-import * as newPasswordActions from '@/actions/App/Http/Controllers/NewPasswordController';
-import * as passwordResetLinkActions from '@/actions/App/Http/Controllers/PasswordResetLinkController';
-import * as sessionActions from '@/actions/App/Http/Controllers/AuthenticatedSessionController';
-import * as userActions from '@/actions/App/Http/Controllers/UserController';
+import * as entryActions from '@/actions/Larch/Http/Controllers/EntryController';
+import * as groupActions from '@/actions/Larch/Http/Controllers/GroupController';
+import * as newPasswordActions from '@/actions/Larch/Http/Controllers/NewPasswordController';
+import * as passwordResetLinkActions from '@/actions/Larch/Http/Controllers/PasswordResetLinkController';
+import * as sessionActions from '@/actions/Larch/Http/Controllers/AuthenticatedSessionController';
+import * as userActions from '@/actions/Larch/Http/Controllers/UserController';
 import { home } from '@/routes';
 
 /**

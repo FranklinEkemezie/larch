@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Larch\Http\Controllers;
 
-use App\Http\Requests\RegisterUserRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Response;
 use Larch\Core\Models\User;
+use Larch\Http\Requests\RegisterUserRequest;
 
 class UserController extends Controller
 {

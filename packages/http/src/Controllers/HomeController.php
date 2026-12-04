@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Larch\Http\Controllers;
 
-use App\Http\Resources\EntryResource;
-use App\Http\Resources\GroupResource;
 use Illuminate\Http\Request;
 use Inertia\Response;
+use Larch\Http\Resources\EntryResource;
+use Larch\Http\Resources\GroupResource;
 
 class HomeController extends Controller
 {

@@ -1,19 +1,23 @@
 <?php
 
-namespace App\Http\Requests;
+namespace Larch\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Larch\Core\Models\Group;
 
-class CreateGroupRequest extends FormRequest
+class UpdateGroupRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return true;
+        /** @var Group $group */
+        $group = $this->route('group');
+
+        return $this->user()->is($group->user);
     }
 
     /**

@@ -1,0 +1,29 @@
+{
+    "name": "larch/http",
+    "description": "Larch Inertia controllers, requests, resources, and routes.",
+    "type": "library",
+    "version": "0.1.0",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "illuminate/http": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0",
+        "inertiajs/inertia-laravel": "^3.7",
+        "larch/core": "^0.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Larch\\Http\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Larch\\Http\\HttpServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
