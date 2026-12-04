@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Factories;
+namespace Larch\Core\Database\Factories;
 
-use App\Models\Group;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Larch\Core\Models\Group;
 
 /**
  * @extends Factory<Group>

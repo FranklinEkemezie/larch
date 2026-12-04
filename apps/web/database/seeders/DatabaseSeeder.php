@@ -2,28 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Seeder;
+use Larch\Core\Database\Seeders\DatabaseSeeder as CoreDatabaseSeeder;
 
-class DatabaseSeeder extends Seeder
+class DatabaseSeeder extends CoreDatabaseSeeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * Model events are intentionally left enabled: the UUID route keys are
-     * assigned by a `creating` model event.
-     */
-    public function run(): void
-    {
-        User::factory()->create([
-            'name' => 'Ada Nwosu',
-            'email' => 'ada@larch.app',
-            'password' => 'password',
-        ]);
-
-        $this->call([
-            EntrySeeder::class,
-            GroupSeeder::class,
-        ]);
-    }
+    //
 }

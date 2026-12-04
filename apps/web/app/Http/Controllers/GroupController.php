@@ -6,11 +6,11 @@ use App\Http\Requests\CreateGroupRequest;
 use App\Http\Requests\UpdateGroupRequest;
 use App\Http\Resources\EntryResource;
 use App\Http\Resources\GroupResource;
-use App\Models\Group;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Response;
+use Larch\Core\Models\Group;
 
 class GroupController extends Controller
 {
@@ -71,7 +71,7 @@ class GroupController extends Controller
         $group->load('entries');
 
         return inertia('group/show', [
-            'group' => $group->toResource(),
+            'group' => GroupResource::make($group),
         ]);
     }
 
@@ -83,7 +83,7 @@ class GroupController extends Controller
         abort_unless($request->user()->is($group->user), 404);
 
         return inertia('group/edit', [
-            'group' => $group->toResource(),
+            'group' => GroupResource::make($group),
             'entries' => EntryResource::collection(
                 $request->user()->entries()->latest('updated_at')->get(),
             ),

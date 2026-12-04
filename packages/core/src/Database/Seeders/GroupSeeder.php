@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Seeders;
+namespace Larch\Core\Database\Seeders;
 
-use App\Models\Entry;
-use App\Models\Group;
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use Larch\Core\Models\Entry;
+use Larch\Core\Models\Group;
+use Larch\Core\Models\User;
 
 class GroupSeeder extends Seeder
 {

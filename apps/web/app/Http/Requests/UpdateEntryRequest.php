@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Entry;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Larch\Core\Models\Entry;
 
 class UpdateEntryRequest extends FormRequest
 {

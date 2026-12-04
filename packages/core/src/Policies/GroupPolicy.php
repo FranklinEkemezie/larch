@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Policies;
+namespace Larch\Core\Policies;
 
-use App\Models\Group;
-use App\Models\User;
+use Larch\Core\Models\Group;
+use Larch\Core\Models\User;
 
 class GroupPolicy
 {

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use Larch\Core\Models\User;
 
 return [
 

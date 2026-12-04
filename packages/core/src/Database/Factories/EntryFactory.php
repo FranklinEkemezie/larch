@@ -1,9 +1,9 @@
 <?php
 
-namespace Database\Factories;
+namespace Larch\Core\Database\Factories;
 
-use App\Models\Entry;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Larch\Core\Models\Entry;
 
 /**
  * @extends Factory<Entry>

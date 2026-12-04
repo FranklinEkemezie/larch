@@ -1,23 +1,23 @@
 <?php
 
-namespace App\Models;
+namespace Larch\Core\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Traits\ModelHasUuid;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Larch\Core\Database\Factories\UserFactory;
+use Larch\Core\Traits\ModelHasUuid;
 
-#[Fillable(['name', 'email', 'password', 'title', 'completed', 'total', 'unit'])]
+#[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, ModelHasUuid;
+    use HasFactory, ModelHasUuid, Notifiable;
 
     public function entries(): HasMany
     {

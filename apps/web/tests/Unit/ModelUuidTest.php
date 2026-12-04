@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Entry;
-use App\Models\Group;
-use App\Models\User;
+use Larch\Core\Models\Entry;
+use Larch\Core\Models\Group;
+use Larch\Core\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Tests\TestCase;

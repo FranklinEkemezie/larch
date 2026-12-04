@@ -15,9 +15,9 @@ class GroupResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'        => $this['uuid'],
-            'name'      => $this['name'],
-            'entries'   => EntryResource::collection($this['entries']),
+            'id' => $this['uuid'],
+            'name' => $this['name'],
+            'entries' => EntryResource::collection($this['entries']),
         ];
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Entry;
-use App\Models\Group;
-use App\Models\User;
+use Larch\Core\Models\Entry;
+use Larch\Core\Models\Group;
+use Larch\Core\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('requires a signed in user to manage entries', function () {

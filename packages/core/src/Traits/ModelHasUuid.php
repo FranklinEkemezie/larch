@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits;
+namespace Larch\Core\Traits;
 
 use Illuminate\Support\Str;
 
@@ -21,5 +21,4 @@ trait ModelHasUuid
             }
         });
     }
-
 }

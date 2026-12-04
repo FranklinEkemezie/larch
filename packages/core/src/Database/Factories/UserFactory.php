@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Factories;
+namespace Larch\Core\Database\Factories;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Larch\Core\Models\User;
 
 /**
  * @extends Factory<User>

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use Larch\Core\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('shows the sign in page to guests', function () {

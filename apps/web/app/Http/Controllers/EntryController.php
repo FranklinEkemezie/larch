@@ -6,11 +6,11 @@ use App\Http\Requests\StoreEntryRequest;
 use App\Http\Requests\UpdateEntryRequest;
 use App\Http\Resources\EntryResource;
 use App\Http\Resources\GroupResource;
-use App\Models\Entry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Response;
+use Larch\Core\Models\Entry;
 
 class EntryController extends Controller
 {
@@ -70,7 +70,7 @@ class EntryController extends Controller
         $entry->load('groups');
 
         return inertia('entry/show', [
-            'entry' => $entry->toResource(),
+            'entry' => EntryResource::make($entry),
             'groups' => GroupResource::collection($entry->groups),
         ]);
     }
@@ -83,7 +83,7 @@ class EntryController extends Controller
         abort_unless($request->user()->is($entry->user), 404);
 
         return inertia('entry/edit', [
-            'entry' => $entry->toResource(),
+            'entry' => EntryResource::make($entry),
         ]);
     }
 
