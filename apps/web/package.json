@@ -36,6 +36,7 @@
     "dependencies": {
         "@fontsource-variable/inter": "5.3.0",
         "@inertiajs/react": "3.11.0",
+        "@larch/ui": "workspace:*",
         "class-variance-authority": "0.7.1",
         "cn": "^0.5.2",
         "lucide-react": "1.70.0",

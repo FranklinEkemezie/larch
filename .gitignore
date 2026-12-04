@@ -30,6 +30,4 @@ Thumbs.db
 **/database/*.sqlite-journal
 
 # Wayfinder generated helpers
-**/resources/js/actions
-**/resources/js/routes
-**/resources/js/wayfinder
+packages/ui/src/generated

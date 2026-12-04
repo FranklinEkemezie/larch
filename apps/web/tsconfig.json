@@ -15,12 +15,14 @@
         "allowImportingTsExtensions": true,
         "types": ["vite/client", "vitest/globals"],
         "paths": {
-            "@/*": ["./resources/js/*"]
+            "@/*": ["../../packages/ui/src/*"]
         }
     },
     "include": [
         "resources/js/**/*.ts",
         "resources/js/**/*.tsx",
+        "../../packages/ui/src/**/*.ts",
+        "../../packages/ui/src/**/*.tsx",
         "vite.config.ts",
         "vitest.config.ts"
     ]

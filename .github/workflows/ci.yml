@@ -82,7 +82,7 @@ jobs:
 
             - name: Generate Wayfinder routes
               working-directory: apps/web
-              run: php artisan wayfinder:generate
+              run: php artisan wayfinder:generate --path=../../packages/ui/src/generated
 
             - name: Typecheck
               run: pnpm typecheck

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
@@ -7,7 +8,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
     plugins: [
-        wayfinder(),
+        wayfinder({ path: '../../packages/ui/src/generated' }),
         laravel({
             input: ['resources/js/app.tsx'],
             refresh: true,
@@ -16,6 +17,11 @@ export default defineConfig({
         tailwindcss(),
         inertia(),
     ],
+    resolve: {
+        alias: {
+            '@': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)),
+        },
+    },
     server: {
         // Bind IPv4 explicitly. NativePHP Jump reads `public/hot` and rewrites
         // the dev-server origin; an IPv6 origin ([::1]) is mangled into a

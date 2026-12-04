@@ -6,13 +6,13 @@ export default defineConfig({
     plugins: [react()],
     resolve: {
         alias: {
-            '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
+            '@': fileURLToPath(new URL('../../packages/ui/src', import.meta.url)),
         },
     },
     test: {
         environment: 'jsdom',
         globals: true,
-        setupFiles: ['./resources/js/test/setup.ts'],
-        include: ['resources/js/**/*.{test,spec}.{ts,tsx}'],
+        setupFiles: ['../../packages/ui/src/test/setup.ts'],
+        include: ['../../packages/ui/src/**/*.{test,spec}.{ts,tsx}'],
     },
 });
